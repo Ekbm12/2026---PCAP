@@ -125,6 +125,60 @@ public class fliperama {
         jogador.partidas = jogador.partidas + 1;
     }
 
+    static String sortearjogada() {
+        int n = sorteio.nextInt(3);
+
+        if (n == 0) {
+            return "pedra";
+        } else if (n == 1) {
+            return "papel";
+        }
+        return "tesoura";
+    }
+
+    static boolean vence(String a, String b) {
+        return (a.equals("pedra") && b.equals("tesoura"))
+        || (a.equals("papel") && b.equals("pedra"))
+        || (a.equals("tesoura") && b.equals("papel"));
+    }
+    
+    static String lerJogada(){
+        String jogada = lertexto("Pedra, papel ou tesoura");
+
+        while (!jogada.equals("pedra") && !jogada.equals("papel") && !jogada.equals("tesoura")) {
+            jogada = lertexto("Jogada Invalida! pedra, papel ou tesoura");
+        }
+        return jogada;
+    }
+
+    static void jogarPedraPapel(ArrayList<jogador> jogadores) {
+        jogador jogador;
+        String quem, sua, minha;
+        int pos;
+
+        titulo("PEDRA, PAPEL E TESOURA");
+        quem = lertexto("Quem vai jogar");
+        pos = buscar(jogadores, quem);
+        if (pos == -1) {
+            System.out.println("Cadastre esse apelido antes de jogar.");
+            return;
+        }
+    
+    sua = lerJogada();
+    minha = sortearjogada();
+    System.out.println("Eu joguei " + minha + ".");
+    if (sua.equals(minha)) {
+        System.out.println("Empate!");
+    } else if (vence(sua, minha)) {
+        System.out.println("Voce venceu, " + quem + "!");
+    } else {
+        System.out.println("Eu venci!");
+    }
+
+    jogador = jogadores.get(pos);
+    jogador.partidas = jogador.partidas + 1;
+}
+
     static void mostrarMenu() {
         linha();
         System.out.println(" FLIPERAMA DO " + DONO);
@@ -140,18 +194,21 @@ public class fliperama {
         ArrayList<jogador> jogadores = new ArrayList<jogador>();
         int opcao;
 
+        
         mostrarMenu();
-        opcao = lerNumero("Sua Escolha", 0, 3);
+        opcao = lerNumero("Sua Escolha", 0, 4);
         while (opcao != 0) {
             if (opcao == 1) {
                 jogadorAdivinhe(jogadores);
             } else if (opcao == 2) {
                 cadastrar(jogadores);
+            } else if (opcao == 3) {
+                listar((jogadores));
             } else {
-                listar(jogadores);
+                jogarPedraPapel(jogadores);
             }
             mostrarMenu();
-            opcao = lerNumero("Sua escolha", 0, 3);
+            opcao = lerNumero("Sua escolha", 0, 4);
         }
 
         titulo("Ate a proxima!");

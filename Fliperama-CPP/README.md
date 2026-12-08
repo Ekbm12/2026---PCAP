@@ -14,7 +14,7 @@ g++ -Wall fliperama.cpp -o fliperama
 
 ## C x C++: o que mudou
 | O que | No fliperama.c (linha) | No fliperama.cpp (linha)  |
-| guardar um jogador | strcpy(apelidos [qtd], novo) (1.) | apelidos.push_back(novo) (1. ) |
+| guardar um jogador | strcpy(apelidos [qtd], novo)(1.) | apelidos.push_back(novo) (1. ) |
 | comparar apelidos | strcmp(...) = 0 (1. ) | == (1. ) |
 | a funcao que cadastra | int cadastrar(..., int qtd) (1. ) | void cadastrar(... &apelidos, ...) (1. ) |
 

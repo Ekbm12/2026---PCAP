@@ -83,7 +83,7 @@ void carregar(vector<string> &apelidos, vector<int> &partidas) {
         partidas.push_back(n);
     }
 }
-void cadastrar(vector<string> &apelidos, vector<int> &partidas){
+void cadastrar(vector<string> &apelidos, vector<int> &partidas) {
     string novo;
 
     titulo("NOVO JOGADOR");
